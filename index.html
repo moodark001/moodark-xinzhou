@@ -1,0 +1,2468 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodArk心舟 · 情绪智能疗愈平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f4f1ea;
+      --cream-2: #ebe6dc;
+      --bg: #f4f1ea;
+      --bg-soft: #faf8f4;
+      --card: rgba(255, 255, 255, 0.55);
+      --card-solid: #ffffff;
+      --text: #1c2419;
+      --muted: #5c6658;
+      --line: rgba(45, 57, 33, 0.12);
+      --accent: #2d3921;
+      --accent-hover: #3d4d32;
+      --accent-soft: rgba(45, 57, 33, 0.08);
+      --primary: #2d3921;
+      --primary-2: #3d4d32;
+      --success: #3d5c3a;
+      --danger: #c45c4a;
+      --shadow: 0 24px 80px rgba(28, 36, 25, 0.08);
+      --shadow-soft: 0 12px 40px rgba(28, 36, 25, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.dark {
+      --cream: #121814;
+      --cream-2: #1a2219;
+      --bg: #121814;
+      --bg-soft: #161d15;
+      --card: rgba(30, 38, 28, 0.55);
+      --card-solid: #1a2219;
+      --text: #e8ebe4;
+      --muted: #9aa396;
+      --line: rgba(232, 235, 228, 0.1);
+      --accent: #c4d4b8;
+      --accent-hover: #d4e4c8;
+      --accent-soft: rgba(196, 212, 184, 0.12);
+      --primary: #c4d4b8;
+      --primary-2: #a8bc9c;
+      --success: #8fbc88;
+      --danger: #e8988a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      letter-spacing: 0.01em;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 28px 40px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px 20px;
+      align-items: center;
+      padding: 14px 22px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.35s var(--ease-out), border-color 0.35s;
+    }
+    body.dark .topbar {
+      background: rgba(26, 34, 25, 0.55);
+    }
+
+    .topbar-left {
+      min-width: 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .topbar-center {
+      display: flex;
+      justify-content: center;
+    }
+    .topbar-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: opacity 0.25s var(--ease-out);
+    }
+    .brand:hover { opacity: 0.75; }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #5a6b52);
+      transform: skewX(-6deg);
+      box-shadow: 0 4px 14px rgba(45, 57, 33, 0.25);
+    }
+    body.dark .brand-mark {
+      background: linear-gradient(135deg, var(--accent), #7a8f72);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 2px;
+      align-items: center;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-out), border-color 0.28s, background 0.28s, box-shadow 0.28s;
+    }
+    body.dark button:not(.primary):not(.tab) {
+      background: rgba(40, 48, 38, 0.6);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+      box-shadow: 0 6px 20px rgba(28, 36, 25, 0.06);
+    }
+    button:active { transform: translateY(0); transition-duration: 0.12s; }
+
+    button.primary {
+      border: none;
+      color: #f4f1ea;
+      background: var(--accent);
+      box-shadow: 0 10px 28px rgba(45, 57, 33, 0.22);
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 14px 36px rgba(45, 57, 33, 0.28);
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .tab:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .tab.active {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.7);
+      border-color: var(--line);
+      box-shadow: 0 4px 16px rgba(28, 36, 25, 0.05);
+    }
+    body.dark .tab.active {
+      color: var(--text);
+      background: rgba(50, 60, 48, 0.85);
+    }
+
+    .panel {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.45s var(--ease-out);
+    }
+    body.dark .panel {
+      background: rgba(26, 34, 25, 0.5);
+    }
+
+    .panel#home {
+      padding: 0;
+      overflow: hidden;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    html.page-home,
+    body.page-home {
+      overflow: hidden;
+      height: 100%;
+    }
+    body.page-home {
+      height: 100vh;
+    }
+
+    .app.page-home-layout {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .app.page-home-layout .topbar {
+      flex-shrink: 0;
+    }
+
+    .app.page-home-layout #home.panel {
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-hero {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 30px 20px 12px;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(180deg, rgba(244, 241, 234, 0.95) 0%, rgba(244, 241, 234, 0.84) 24%, rgba(244, 241, 234, 0.46) 48%, rgba(244, 241, 234, 0.1) 72%, rgba(244, 241, 234, 0) 92%),
+        url("assets/hero-moodark.png");
+      background-size: auto, cover;
+      background-position: center top, center bottom;
+      background-repeat: no-repeat, no-repeat;
+    }
+    body.dark .home-hero {
+      background-image:
+        linear-gradient(180deg, rgba(18, 24, 20, 0.95) 0%, rgba(18, 24, 20, 0.82) 36%, rgba(18, 24, 20, 0.48) 58%, rgba(18, 24, 20, 0.1) 82%, rgba(18, 24, 20, 0) 94%),
+        url("assets/hero-moodark.png");
+    }
+
+    .hero-kicker {
+      margin: 0 0 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      max-width: 760px;
+      font-size: clamp(30px, 4.4vw, 56px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      margin: 0 auto 20px;
+      max-width: 760px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-feat-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-feat {
+      min-width: 96px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 57, 33, 0.22);
+      background: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s, border-color 0.28s;
+    }
+    .hero-feat:hover {
+      transform: translateY(-1px);
+      border-color: rgba(45, 57, 33, 0.35);
+      box-shadow: 0 6px 20px rgba(28, 36, 25, 0.08);
+    }
+    .hero-feat.primary-home {
+      border: none;
+      color: #f4f1ea;
+      background: var(--accent);
+      box-shadow: 0 8px 24px rgba(45, 57, 33, 0.24);
+    }
+    .hero-feat.primary-home:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 10px 28px rgba(45, 57, 33, 0.28);
+    }
+    body.dark .hero-feat {
+      background: rgba(40, 48, 38, 0.7);
+      border-color: rgba(196, 212, 184, 0.22);
+      color: var(--text);
+    }
+    body.dark .hero-feat.primary-home {
+      background: #738567;
+      color: #111;
+    }
+
+    .hero-feat-icon {
+      display: none;
+    }
+
+    .hero-feat-label {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-cap-line {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .home-foot {
+      margin-top: 10px;
+      padding-top: 0;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .title {
+      margin: 0 0 18px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .block-title {
+      margin: 8px 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .quick-item h4 {
+      margin: 0 0 8px;
+      position: relative;
+      z-index: 1;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .quick-item .muted { position: relative; z-index: 1; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: color-mix(in srgb, var(--card-solid) 84%, transparent);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+    .small { font-size: 12px; color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      border-radius: 999px;
+      padding: 0 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    body.dark .badge {
+      color: var(--text);
+    }
+
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .list { display: grid; gap: 10px; }
+
+    .input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--card-solid) 92%, transparent);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+      outline: none;
+    }
+    .input:focus, select:focus, textarea:focus {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    textarea { resize: vertical; min-height: 96px; }
+
+    .carousel {
+      position: relative;
+      min-height: 220px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .slides { display: flex; width: 100%; height: 100%; transition: transform 0.55s var(--ease-out); }
+
+    .slide {
+      min-width: 100%;
+      padding: 32px 24px;
+      color: var(--text);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(244, 241, 234, 0.55));
+    }
+    body.dark .slide {
+      background: linear-gradient(145deg, rgba(45, 52, 42, 0.85), rgba(26, 34, 25, 0.65));
+      color: var(--text);
+    }
+
+    .slide h3 { margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .slide p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      opacity: 0.45;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+    }
+    .dot.active {
+      width: 26px;
+      border-radius: 999px;
+      opacity: 1;
+      background: var(--accent);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      cursor: pointer;
+      background: color-mix(in srgb, var(--card-solid) 84%, transparent);
+      transition: all .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .quick-item::before {
+      content: "";
+      position: absolute;
+      inset: -60% -40% auto auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      filter: blur(12px);
+    }
+    .quick-item:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      height: 380px;
+      overflow: auto;
+      padding: 14px;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--card-solid) 88%, transparent), color-mix(in srgb, var(--card-solid) 76%, transparent));
+      scroll-behavior: smooth;
+    }
+    .chat::-webkit-scrollbar { width: 8px; height: 8px; }
+    .chat::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 999px; }
+
+    .msg { display: flex; margin: 10px 0; }
+    .msg.user { justify-content: flex-end; }
+
+    .bubble {
+      max-width: 74%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--card-solid) 95%, transparent);
+      line-height: 1.6;
+      font-size: 14px;
+      animation: bubbleIn .2s ease;
+    }
+    .msg.user .bubble {
+      color: #f4f1ea;
+      border-color: transparent;
+      background: var(--accent);
+      box-shadow: 0 8px 24px rgba(45, 57, 33, 0.15);
+    }
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(4px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi .card { text-align: center; }
+
+    .tree-post, .article, .diary-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: color-mix(in srgb, var(--card-solid) 90%, transparent);
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .day {
+      min-height: 70px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      background: color-mix(in srgb, var(--card-solid) 92%, transparent);
+      transition: all .2s ease;
+    }
+    .day:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    .mood-1 { background: linear-gradient(145deg, #ffe0e6, #fff2f4); }
+    .mood-2 { background: linear-gradient(145deg, #ffeccf, #fff7e8); }
+    .mood-3 { background: linear-gradient(145deg, #fff8c8, #fffde6); }
+    .mood-4 { background: linear-gradient(145deg, #d9fce9, #effdf6); }
+    .mood-5 { background: linear-gradient(145deg, #c9f4e0, #e9fff5); }
+
+    body.dark .mood-1 { background: linear-gradient(145deg, #5c2631, #4a2029); }
+    body.dark .mood-2 { background: linear-gradient(145deg, #5b4225, #49351f); }
+    body.dark .mood-3 { background: linear-gradient(145deg, #574f2a, #463f22); }
+    body.dark .mood-4 { background: linear-gradient(145deg, #1e4737, #173a2d); }
+    body.dark .mood-5 { background: linear-gradient(145deg, #1c5040, #164135); }
+
+    .floating-help {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      border: none;
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #b54a3c, #c45c4a);
+      box-shadow: 0 16px 40px rgba(180, 74, 60, 0.35);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+    }
+    .floating-help:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 48px rgba(180, 74, 60, 0.4);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.56);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal.show { display: grid; }
+
+    .modal-box {
+      width: min(680px, 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: color-mix(in srgb, var(--card-solid) 90%, transparent);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      animation: fadeSlide .25s ease;
+    }
+
+    .footer {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      background: color-mix(in srgb, var(--card-solid) 86%, transparent);
+    }
+
+    /* —— 情绪自测专页（MoodArk 规范色） —— */
+    #test.panel {
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark #test.panel {
+      background: #111827;
+      border-color: #374151;
+    }
+
+    .test-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .test-topnav {
+      height: 56px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      padding: 0 8px 0 4px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    body.dark .test-topnav {
+      background: #1f2937;
+      border-bottom-color: #374151;
+    }
+
+    .test-back {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: #1f2937;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 8px;
+      line-height: 1;
+    }
+    body.dark .test-back { color: #f9fafb; }
+
+    .test-topnav-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    body.dark .test-topnav-title { color: #f9fafb; }
+
+    .test-history {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a7bff;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .test-tip {
+      margin: 12px 16px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: #e8f0ff;
+    }
+
+    .test-tip-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #4a7bff;
+      margin-bottom: 8px;
+    }
+
+    .test-tip-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4a7bff;
+    }
+
+    .test-body {
+      padding: 20px 16px 24px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .test-hero-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 6px;
+    }
+    body.dark .test-hero-title { color: #f9fafb; }
+
+    .test-hero-sub {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0 0 20px;
+    }
+
+    .test-section-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 20px 0 8px;
+    }
+    body.dark .test-section-label { color: #f9fafb; }
+
+    .test-scale-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 40px 1fr 28px;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .test-scale-card:hover {
+      box-shadow: 0 4px 14px rgba(74, 123, 255, 0.12);
+      transform: translateY(-1px);
+    }
+    body.dark .test-scale-card {
+      background: #1f2937;
+      box-shadow: none;
+    }
+
+    .test-scale-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid #4a7bff;
+      display: grid;
+      place-items: center;
+      color: #4a7bff;
+      font-size: 16px;
+    }
+
+    .test-scale-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    body.dark .test-scale-name { color: #f9fafb; }
+
+    .test-scale-meta {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .test-scale-arrow {
+      color: #9ca3af;
+      font-size: 18px;
+    }
+
+    .test-progress-wrap {
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .test-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #4a7bff;
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    .test-quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .test-quiz-scale {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    body.dark .test-quiz-scale { color: #f9fafb; }
+
+    .test-quiz-counter {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .test-question {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #1f2937;
+      margin: 40px 4px 28px;
+      text-align: left;
+    }
+    body.dark .test-question { color: #f9fafb; }
+
+    .test-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .test-opt-btn {
+      width: calc(100% - 32px);
+      max-width: 520px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 15px;
+      color: #1f2937;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .test-opt-btn:hover {
+      border-color: #4a7bff;
+      background: #e8f0ff;
+    }
+    body.dark .test-opt-btn {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f9fafb;
+    }
+
+    .test-btn-primary {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #4a7bff;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .test-result-score {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    body.dark .test-result-score { color: #f9fafb; }
+
+    .test-result-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .sev-green { background: rgba(52, 211, 153, 0.2); color: #059669; }
+    .sev-yellow { background: rgba(251, 191, 36, 0.25); color: #b45309; }
+    .sev-orange { background: rgba(249, 115, 22, 0.2); color: #c2410c; }
+    .sev-red { background: rgba(239, 68, 68, 0.18); color: #b91c1c; }
+
+    .test-result-hint {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    /* —— 用户中心：登录/注册/找回分离式 UI —— */
+    .user-shell {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .user-auth-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(247, 242, 234, 0.9));
+      border: 1px solid rgba(120, 138, 156, 0.2);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 44px rgba(26, 38, 55, 0.08);
+    }
+    .user-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .user-brand .brand-mark {
+      width: 20px;
+      height: 20px;
+    }
+    .user-brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #324438;
+    }
+    .auth-title {
+      margin: 2px 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #2b3640;
+    }
+    .auth-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #7a8692;
+    }
+    .auth-view {
+      display: grid;
+      gap: 10px;
+    }
+    .auth-view.hidden {
+      display: none;
+    }
+    .auth-logged {
+      display: grid;
+      gap: 10px;
+    }
+    .auth-logged.hidden {
+      display: none;
+    }
+    .auth-profile {
+      border: 1px solid rgba(117, 131, 146, 0.22);
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .auth-profile-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #566371;
+    }
+    .auth-actions {
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+    .auth-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 10px;
+    }
+    .auth-link {
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #5b6d82;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-link:hover {
+      color: #324438;
+      text-decoration: underline;
+      transform: none;
+      box-shadow: none;
+    }
+    .auth-view .input {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(117, 131, 146, 0.25);
+    }
+    .auth-view .input:hover {
+      border-color: rgba(61, 95, 50, 0.45);
+    }
+    .auth-view .input:focus {
+      box-shadow: 0 0 0 4px rgba(100, 123, 146, 0.16);
+    }
+    .auth-view .primary {
+      width: 100%;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3f5a47, #6e8493);
+    }
+    .auth-view .primary:hover {
+      background: linear-gradient(135deg, #324438, #5c7384);
+    }
+    .reset-step.hidden {
+      display: none;
+    }
+    .auth-error {
+      min-height: 18px;
+      margin-top: -4px;
+      font-size: 12px;
+      color: #c45c4a;
+    }
+    .auth-secondary {
+      margin-top: 4px;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .user-side {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      background:
+        linear-gradient(160deg, rgba(226, 236, 242, 0.62), rgba(247, 236, 229, 0.58));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .user-side h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    .user-side .muted {
+      font-size: 13px;
+      line-height: 1.65;
+      max-width: 420px;
+    }
+
+    @media (max-width: 1024px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        border-radius: var(--radius-lg);
+        padding: 16px;
+      }
+      .topbar-left, .topbar-center, .topbar-right {
+        justify-content: center;
+      }
+      .tabs { justify-content: center; }
+    }
+
+    @media (max-width: 980px) {
+      .app { padding: 14px 16px 32px; }
+      .topbar { top: 10px; }
+      .home-hero { padding-top: 20px; }
+      .hero-title { font-size: clamp(24px, 7vw, 38px); }
+      .hero-feat-grid { flex-wrap: wrap; }
+      .hero-feat { min-width: 108px; }
+      .user-shell {
+        grid-template-columns: 1fr;
+      }
+      .kpi { grid-template-columns: 1fr; }
+      [style*="grid-column: span 8"], [style*="grid-column: span 7"], [style*="grid-column: span 5"], [style*="grid-column: span 4"] { grid-column: span 12 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-left">
+        <nav class="tabs" id="tabs" aria-label="主导航"></nav>
+      </div>
+      <div class="topbar-center">
+        <a href="#" class="brand" id="brandHome" title="返回首页"><span class="brand-mark" aria-hidden="true"></span><span>MoodArk心舟</span></a>
+      </div>
+      <div class="topbar-right actions">
+        <button type="button" id="themeBtn">主题</button>
+        <button type="button" id="musicBtn">音乐</button>
+        <button type="button" id="authBtn" class="primary">登录 / 注册</button>
+      </div>
+    </div>
+
+    <section class="panel active" id="home">
+      <div class="home-hero">
+        <p class="hero-kicker">LISTEN · BREATHE · GROW</p>
+        <h1 class="hero-title">MoodArk心舟<br>情绪智能疗愈平台</h1>
+        <p class="hero-desc">AI 倾诉、情绪自测、放松疗愈与心情记录，把关怀放进日常节奏里。</p>
+        <div class="hero-feat-grid">
+          <button type="button" class="hero-feat primary-home" id="featAi" aria-label="进入 AI 倾诉">
+            <span class="hero-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6 3 10c0 2 1 4 3 5v4l4-2c1 .3 2 .5 2 .5s4 0 6-2c2-2 3-4 3-7 0-4-4-7-9-7z"/></svg>
+            </span>
+            <span class="hero-feat-label">AI倾诉</span>
+          </button>
+          <button type="button" class="hero-feat" id="featTree" aria-label="进入匿名树洞">
+            <span class="hero-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2c-2 3-6 5-6 9a6 6 0 0 0 12 0c0-4-4-6-6-9z"/><path d="M9 18v3M12 17v4M15 18v3"/></svg>
+            </span>
+            <span class="hero-feat-label">匿名树洞</span>
+          </button>
+          <button type="button" class="hero-feat" id="featDiary" aria-label="进入心情日记">
+            <span class="hero-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </span>
+            <span class="hero-feat-label">心情日记</span>
+          </button>
+        </div>
+        <p class="hero-cap-line">全站能力</p>
+        <p class="home-foot">◎ AI倾诉 · 放松疗愈 · 匿名树洞 · 心情日记</p>
+      </div>
+    </section>
+
+    <section class="panel" id="ai">
+      <h2 class="title">AI倾诉（CBT引导）</h2>
+      <div class="grid">
+        <div style="grid-column: span 8;">
+          <div class="chat" id="chatBox"></div>
+          <div class="row" style="margin-top:8px;">
+            <input class="input" id="chatInput" placeholder="在这里，你可以放心说出所有烦恼..." />
+            <button class="primary" id="sendChat">发送</button>
+            <button id="clearChat">清空</button>
+            <button id="exportChat">导出</button>
+          </div>
+        </div>
+        <div style="grid-column: span 4;">
+          <div class="card">
+            <h3>当前情绪分析</h3>
+            <div id="emotionNow" class="muted">暂无</div>
+          </div>
+          <div class="card">
+            <h3>风险提示</h3>
+            <div class="small">AI倾诉为辅助工具，不能替代专业心理咨询。如有严重情绪问题，请及时就医。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="test">
+      <div class="test-shell">
+        <header class="test-topnav">
+          <button type="button" class="test-back" id="testBackBtn" aria-label="返回">←</button>
+          <div class="test-topnav-title">情绪自测</div>
+          <button type="button" class="test-history" id="testHistoryBtn">历史记录 <span class="test-history-ico">◇</span></button>
+        </header>
+        <div class="test-tip">
+          <div class="test-tip-title">温馨提示</div>
+          <p class="test-tip-text">本测评为自我情绪筛查工具，结果仅供参考，不构成医疗诊断，不替代专业心理咨询或治疗。</p>
+        </div>
+        <div class="test-body">
+          <div id="testViewSelect">
+            <div class="test-hero-title">专业量表测评</div>
+            <div class="test-hero-sub">国际通用 · 私密安全 · 可视化结果</div>
+            <div class="test-section-label">核心测评（推荐）</div>
+            <button type="button" class="test-scale-card" data-scale="PHQ9">
+              <span class="test-scale-ico">◎</span>
+              <div>
+                <div class="test-scale-name">PHQ-9 抑郁自评</div>
+                <div class="test-scale-meta">9题 | 约2分钟</div>
+              </div>
+              <span class="test-scale-arrow">›</span>
+            </button>
+            <button type="button" class="test-scale-card" data-scale="GAD7">
+              <span class="test-scale-ico">◎</span>
+              <div>
+                <div class="test-scale-name">GAD-7 焦虑自评</div>
+                <div class="test-scale-meta">7题 | 约1.5分钟</div>
+              </div>
+              <span class="test-scale-arrow">›</span>
+            </button>
+            <div class="test-section-label">补充测评（按需选择）</div>
+            <button type="button" class="test-scale-card" data-scale="PSS10">
+              <span class="test-scale-ico">◎</span>
+              <div>
+                <div class="test-scale-name">压力知觉量表（PSS-10）</div>
+                <div class="test-scale-meta">10题 | 约2分钟</div>
+              </div>
+              <span class="test-scale-arrow">›</span>
+            </button>
+            <button type="button" class="test-scale-card" data-scale="PSQI">
+              <span class="test-scale-ico">◎</span>
+              <div>
+                <div class="test-scale-name">睡眠质量指数（PSQI）</div>
+                <div class="test-scale-meta">23题 | 约3分钟</div>
+              </div>
+              <span class="test-scale-arrow">›</span>
+            </button>
+          </div>
+          <div id="testViewQuiz" class="hidden">
+            <div class="test-progress-wrap"><div class="test-progress-bar" id="testProgressBar"></div></div>
+            <div class="test-quiz-head">
+              <div class="test-quiz-scale" id="testQuizTitle"></div>
+              <div class="test-quiz-counter" id="testQuizCounter"></div>
+            </div>
+            <div class="test-question" id="testQuestionText"></div>
+            <div class="test-options" id="testOptions"></div>
+          </div>
+          <div id="testViewResult" class="hidden">
+            <div id="testResultContent"></div>
+            <button type="button" class="test-btn-primary" id="testRestartBtn">再测一次</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="science">
+      <h2 class="title">心理科普</h2>
+      <div class="row">
+        <select id="scienceCat">
+          <option value="all">全部</option>
+          <option value="焦虑调节">焦虑调节</option>
+          <option value="压力管理">压力管理</option>
+          <option value="睡眠健康">睡眠健康</option>
+          <option value="正念冥想">正念冥想</option>
+        </select>
+        <input class="input" id="scienceKeyword" placeholder="搜索关键词..." style="max-width:260px;" />
+        <button id="scienceSearch">搜索</button>
+      </div>
+      <div class="list" id="articleList" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="relax">
+      <h2 class="title">放松疗愈</h2>
+      <div class="grid">
+        <div style="grid-column: span 4;">
+          <div class="card">
+            <h3>4-7-8呼吸练习</h3>
+            <div class="muted" id="breathState">准备开始</div>
+            <div class="row">
+              <button class="primary" id="startBreath">开始</button>
+              <select id="breathMin">
+                <option>1</option><option>3</option><option>5</option>
+              </select>
+              <span class="small">分钟</span>
+            </div>
+          </div>
+        </div>
+        <div style="grid-column: span 4;">
+          <div class="card">
+            <h3>冥想音频</h3>
+            <select id="meditationSelect">
+              <option>5分钟-快速放松</option>
+              <option>10分钟-考前减压</option>
+              <option>15分钟-睡前助眠</option>
+            </select>
+            <div class="row" style="margin-top:8px;">
+              <button id="playMeditation">播放</button>
+              <button id="favMeditation">收藏</button>
+            </div>
+          </div>
+        </div>
+        <div style="grid-column: span 4;">
+          <div class="card">
+            <h3>自然声音台</h3>
+            <label><input type="checkbox" class="soundMix" value="雨声" /> 雨声</label><br />
+            <label><input type="checkbox" class="soundMix" value="海浪" /> 海浪</label><br />
+            <label><input type="checkbox" class="soundMix" value="森林" /> 森林</label><br />
+            <label><input type="checkbox" class="soundMix" value="篝火" /> 篝火</label><br />
+            <button style="margin-top:8px;" id="mixPlay">混合播放</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="treehole">
+      <h2 class="title">匿名树洞</h2>
+      <div class="card">
+        <div class="row">
+          <select id="treeMood">
+            <option>开心</option><option>平静</option><option>焦虑</option><option>低落</option><option>愤怒</option>
+          </select>
+          <label class="small"><input type="checkbox" id="treeSelfOnly" /> 仅自己可见</label>
+        </div>
+        <textarea id="treeInput" maxlength="500" placeholder="写下你的心事（500字内）..."></textarea>
+        <button class="primary" id="treePostBtn">匿名发布</button>
+      </div>
+      <div class="list" id="treeList" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="diary">
+      <h2 class="title">心情日记</h2>
+      <div class="grid">
+        <div style="grid-column: span 5;">
+          <div class="card">
+            <label>日期 <input type="date" class="input" id="diaryDate" /></label>
+            <label>心情评分(1-5) <input type="range" min="1" max="5" value="3" id="diaryMood" /></label>
+            <input class="input" id="diaryTags" placeholder="标签（逗号分隔）例如：学业压力,人际关系" />
+            <textarea id="diaryContent" placeholder="记录今天的情绪与事件..."></textarea>
+            <div class="row">
+              <button class="primary" id="saveDiary">保存日记</button>
+              <button id="deleteDiary">删除当日</button>
+            </div>
+          </div>
+        </div>
+        <div style="grid-column: span 7;">
+          <div class="card">
+            <h3>日历视图</h3>
+            <div id="calendar" class="calendar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="diaryList" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="user">
+      <h2 class="title">用户中心</h2>
+      <div class="user-shell">
+        <div class="user-auth-card">
+          <div class="user-brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="user-brand-name">MoodArk心舟</span>
+          </div>
+
+          <div id="authLoginView" class="auth-view">
+            <h3 class="auth-title">欢迎回来</h3>
+            <p class="auth-sub">登录后可继续使用 AI 倾诉、树洞和心情日记。</p>
+            <input class="input" id="loginAccount" placeholder="账号（手机号/邮箱）" />
+            <input class="input" id="loginPwd" type="password" placeholder="密码" />
+            <div class="auth-error" id="loginErr"></div>
+            <div class="auth-actions">
+              <button class="primary" id="loginBtn">登录</button>
+            </div>
+            <div class="auth-link-row">
+              <button type="button" class="auth-link" id="toResetView">忘记密码？</button>
+              <button type="button" class="auth-link" id="toRegView">还没有账号？去注册</button>
+            </div>
+          </div>
+
+          <div id="authLoggedView" class="auth-logged hidden">
+            <h3 class="auth-title">账号信息</h3>
+            <p class="auth-sub">你已登录 MoodArk 心舟，可继续使用全部功能。</p>
+            <div class="auth-profile">
+              <div class="auth-profile-row"><span>账号</span><b id="authAccountInfo">-</b></div>
+              <div class="auth-profile-row"><span>昵称</span><b id="authNickInfo">-</b></div>
+            </div>
+            <div class="auth-actions">
+              <button id="logoutUserBtn">退出登录</button>
+            </div>
+          </div>
+
+          <div id="authRegView" class="auth-view hidden">
+            <h3 class="auth-title">创建账号</h3>
+            <p class="auth-sub">加入 MoodArk，开始温柔而安全的情绪陪伴。</p>
+            <input class="input" id="regAccount" placeholder="账号（手机号/邮箱）" />
+            <input class="input" id="regNick" placeholder="昵称" />
+            <input class="input" id="regPwd" type="password" placeholder="密码（至少6位）" />
+            <select id="regSecQuestion">
+              <option value="">请选择密保问题</option>
+            </select>
+            <input class="input" id="regSecAnswer" placeholder="密保答案" />
+            <div class="auth-error" id="regErr"></div>
+            <div class="auth-actions">
+              <button class="primary" id="regBtn">注册账号</button>
+            </div>
+            <div class="auth-link-row">
+              <span></span>
+              <button type="button" class="auth-link" id="toLoginFromReg">已有账号？去登录</button>
+            </div>
+          </div>
+
+          <div id="authResetView" class="auth-view hidden">
+            <h3 class="auth-title">找回密码</h3>
+            <p class="auth-sub">通过密保验证身份后重置密码。</p>
+            <div id="fpStep1" class="reset-step">
+              <input class="input" id="fpAccount" placeholder="账号（手机号/邮箱）" />
+              <div class="auth-actions">
+                <button class="primary" id="fpNextBtn">下一步</button>
+              </div>
+            </div>
+            <div id="fpStep2" class="reset-step hidden">
+              <select id="fpSecQuestion">
+                <option value="">请选择你设置过的密保问题</option>
+              </select>
+              <input class="input" id="fpSecAnswer" placeholder="请输入密保答案" />
+              <div class="auth-actions">
+                <button class="primary" id="fpVerifyBtn">验证身份</button>
+              </div>
+            </div>
+            <div id="fpStep3" class="reset-step hidden">
+              <input class="input" id="fpPwd" type="password" placeholder="新密码（至少8位）" />
+              <div class="auth-actions">
+                <button class="primary" id="fpBtn">重置密码</button>
+              </div>
+            </div>
+            <div class="auth-error" id="fpErr"></div>
+            <div class="auth-link-row">
+              <span></span>
+              <button type="button" class="auth-link" id="toLoginFromReset">返回登录</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-side">
+          <h3>在这里，慢慢变好</h3>
+          <p class="muted">MoodArk 心舟为你提供温柔而连续的情绪陪伴体验。登录后即可继续你的 AI 倾诉记录，沉淀专属于你的疗愈节奏。</p>
+        </div>
+      </div>
+      <div class="kpi" style="margin-top:10px;">
+        <div class="card"><h3 id="uName">游客</h3><div class="muted">当前用户</div></div>
+        <div class="card"><h3 id="uCheckin">0</h3><div class="muted">累计打卡</div></div>
+        <div class="card"><h3 id="uDiary">0</h3><div class="muted">日记篇数</div></div>
+      </div>
+    </section>
+  </div>
+
+  <button class="floating-help" id="helpBtn">紧急求助</button>
+
+  <div class="modal" id="helpModal">
+    <div class="modal-box">
+      <h3>紧急心理求助</h3>
+      <p>如果你有伤害自己或他人的风险，请立刻联系专业机构：</p>
+      <ul>
+        <li>全国心理援助热线：400-161-9995</li>
+        <li>北京心理危机干预中心：010-8295-1332</li>
+        <li>紧急医疗：120</li>
+      </ul>
+      <div class="row">
+        <button class="primary" id="helpClose">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const pages = [
+      { id: "home", name: "首页" },
+      { id: "ai", name: "AI倾诉" },
+      { id: "test", name: "情绪自测" },
+      { id: "science", name: "心理科普" },
+      { id: "relax", name: "放松疗愈" },
+      { id: "treehole", name: "匿名树洞" },
+      { id: "diary", name: "心情日记" },
+      { id: "user", name: "用户中心" }
+    ];
+
+    const state = {
+      currentPage: localStorage.getItem("page") || "home",
+      dark: localStorage.getItem("theme") === "dark",
+      musicOn: localStorage.getItem("musicOn") !== "0",
+      user: JSON.parse(localStorage.getItem("user") || "null"),
+      users: JSON.parse(localStorage.getItem("users") || "[]"),
+      chat: [],
+      checkins: JSON.parse(localStorage.getItem("checkins") || "[]"),
+      quotes: JSON.parse(localStorage.getItem("quotes") || "[]"),
+      treeholes: [],
+      diaries: [],
+      medals: JSON.parse(localStorage.getItem("medals") || "{}"),
+      articleFavs: JSON.parse(localStorage.getItem("articleFavs") || "[]"),
+      assessHistory: JSON.parse(localStorage.getItem("assessHistory") || "[]")
+    };
+
+    const articles = [
+      { id: 1, cat: "焦虑调节", title: "考前焦虑应对：CBT三步法", content: "识别想法-证据平衡-微行动。", likes: 0 },
+      { id: 2, cat: "压力管理", title: "学习压力大时如何恢复专注", content: "番茄钟+呼吸+任务切片。", likes: 0 },
+      { id: 3, cat: "睡眠健康", title: "失眠夜的应急放松清单", content: "避免反复看时间，尝试渐进式肌肉放松。", likes: 0 },
+      { id: 4, cat: "正念冥想", title: "5分钟正念练习入门", content: "把注意力带回呼吸，不评判。", likes: 0 }
+    ];
+
+    function save() {
+      localStorage.setItem("theme", state.dark ? "dark" : "light");
+      localStorage.setItem("musicOn", state.musicOn ? "1" : "0");
+      localStorage.setItem("user", JSON.stringify(state.user));
+      localStorage.setItem("users", JSON.stringify(state.users));
+      localStorage.setItem("checkins", JSON.stringify(state.checkins));
+      localStorage.setItem("quotes", JSON.stringify(state.quotes));
+      localStorage.setItem("medals", JSON.stringify(state.medals));
+      localStorage.setItem("articleFavs", JSON.stringify(state.articleFavs));
+      localStorage.setItem("assessHistory", JSON.stringify(state.assessHistory));
+      localStorage.setItem("page", state.currentPage);
+    }
+
+    function $(id) { return document.getElementById(id); }
+    function escapeHtml(s) { return (s || "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[m])); }
+    function requireLogin(action) {
+      if (!state.user) { alert("请先登录后再使用该功能。"); showPage("user"); return false; }
+      if (action) action();
+      return true;
+    }
+
+    function renderTabs() {
+      const tabs = $("tabs");
+      tabs.innerHTML = "";
+      pages.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "tab" + (state.currentPage === p.id ? " active" : "");
+        b.textContent = p.name;
+        b.onclick = () => showPage(p.id);
+        tabs.appendChild(b);
+      });
+    }
+
+    function showPage(id) {
+      state.currentPage = id;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      $(id).classList.add("active");
+      document.documentElement.classList.toggle("page-home", id === "home");
+      document.body.classList.toggle("page-home", id === "home");
+      const appEl = document.querySelector(".app");
+      if (appEl) appEl.classList.toggle("page-home-layout", id === "home");
+      if (id === "test" && typeof window.resetTestToSelect === "function") window.resetTestToSelect();
+      renderTabs();
+      save();
+    }
+
+    function setupTheme() {
+      const tb = $("themeBtn");
+      function themeLabel() { tb.textContent = state.dark ? "主题 · 深" : "主题 · 浅"; }
+      document.body.classList.toggle("dark", state.dark);
+      themeLabel();
+      tb.onclick = () => {
+        state.dark = !state.dark;
+        document.body.classList.toggle("dark", state.dark);
+        themeLabel();
+        save();
+      };
+    }
+
+    function setupHero() {
+      $("brandHome").addEventListener("click", (e) => { e.preventDefault(); showPage("home"); });
+      $("featAi").addEventListener("click", () => showPage("ai"));
+      $("featTree").addEventListener("click", () => showPage("treehole"));
+      $("featDiary").addEventListener("click", () => {
+        showPage("diary");
+        requestAnimationFrame(() => { $("diaryContent")?.focus(); });
+      });
+    }
+
+    function setupMusic() {
+      const btn = $("musicBtn");
+      const bgm = $("bgm");
+      const trackUrl = localStorage.getItem("musicTrackUrl") || "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+      bgm.src = trackUrl;
+      bgm.volume = 0.35;
+      function label() { btn.textContent = state.musicOn ? "音乐 · 开" : "音乐 · 关"; }
+      label();
+      btn.onclick = () => {
+        state.musicOn = !state.musicOn;
+        label();
+        if (state.musicOn) {
+          bgm.play().catch(() => alert("浏览器拦截了自动播放，请再次点击“音乐”按钮。"));
+        } else {
+          bgm.pause();
+        }
+        save();
+      };
+      document.addEventListener("click", () => {
+        if (state.musicOn && bgm.paused) bgm.play().catch(() => {});
+      }, { once: true });
+    }
+
+    function setupAI() {
+      function renderChat() {
+        const box = $("chatBox");
+        box.innerHTML = state.chat.map(m => `<div class="msg ${m.role === "user" ? "user" : ""}"><div class="bubble">${escapeHtml(m.text)}</div></div>`).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function analyzeEmotion(text) {
+        const low = /(难过|低落|无助|绝望|没用|失败|崩溃|不开心)/.test(text);
+        const anx = /(焦虑|紧张|害怕|担心|慌|压力)/.test(text);
+        const ang = /(生气|愤怒|烦躁|讨厌)/.test(text);
+        if (anx) return { t: "焦虑", s: 7 };
+        if (low) return { t: "低落", s: 7 };
+        if (ang) return { t: "愤怒", s: 6 };
+        return { t: "平静", s: 3 };
+      }
+
+      async function streamAiReply(text) {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text
+          })
+        });
+        if (!res.ok) {
+          let msg = "AI 请求失败";
+          try {
+            const data = await res.json();
+            if (data && data.error) msg = data.error;
+          } catch (_e) {}
+          throw new Error(msg);
+        }
+        if (!res.body) throw new Error("服务返回为空");
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buf = "";
+        let full = "";
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const events = buf.split("\n\n");
+          buf = events.pop() || "";
+          for (const raw of events) {
+            const lines = raw.split("\n");
+            let eventType = "message";
+            let dataLine = "";
+            for (const line of lines) {
+              if (line.startsWith("event:")) eventType = line.slice(6).trim();
+              if (line.startsWith("data:")) dataLine += line.slice(5).trim();
+            }
+            if (!dataLine) continue;
+            if (eventType === "done") continue;
+            if (eventType === "error") throw new Error(dataLine);
+            const parsed = JSON.parse(dataLine);
+            const delta = parsed.delta || "";
+            if (!delta) continue;
+            full += delta;
+            const last = $("chatBox").querySelector(".msg:last-child .bubble");
+            if (last) {
+              last.textContent = full;
+              $("chatBox").scrollTop = $("chatBox").scrollHeight;
+            }
+          }
+        }
+        return full;
+      }
+
+      $("sendChat").onclick = async () => {
+        const text = $("chatInput").value.trim();
+        if (!text) return;
+        state.chat.push({ role: "user", text });
+        const em = analyzeEmotion(text);
+        $("emotionNow").textContent = `你当前情绪以${em.t}为主，强度 ${em.s}/10`;
+        state.chat.push({ role: "ai", text: "" });
+        $("chatInput").value = "";
+        renderChat();
+        $("sendChat").disabled = true;
+        try {
+          const full = await streamAiReply(text);
+          state.chat[state.chat.length - 1].text = full || "抱歉，我刚刚没有成功生成回复，请再试一次。";
+        } catch (err) {
+          state.chat[state.chat.length - 1].text = `抱歉，当前服务异常：${err.message || "未知错误"}`;
+        } finally {
+          $("sendChat").disabled = false;
+        }
+        renderChat();
+      };
+
+      $("clearChat").onclick = () => { state.chat = []; renderChat(); };
+      $("exportChat").onclick = () => {
+        const txt = state.chat.map(m => `${m.role === "user" ? "我" : "AI"}: ${m.text}`).join("\n\n");
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ai-chat.txt";
+        a.click();
+      };
+      renderChat();
+    }
+
+    function setupAssessment() {
+      const PSS10_Q = [
+        "一些意想不到的事情让我感到不安",
+        "我感到无法掌控生活中的重要事情",
+        "我感到紧张和有压力",
+        "我能处理好生活中的小烦恼",
+        "我感到能有效地应对重要变化",
+        "我对处理问题的能力有信心",
+        "事情总体上在朝好的方向发展",
+        "我发现自己难以应付所有必须完成的事",
+        "我能控制生活中的恼怒情绪",
+        "困难似乎同时涌来让我难以招架"
+      ];
+      const PSQI_Q = Array.from({ length: 23 }, (_, i) => `关于您近一个月睡眠情况：第 ${i + 1} 题（请按真实感受选择频率）`);
+      const scaleBank = {
+        PHQ9: {
+          title: "PHQ-9 抑郁自评",
+          questions: ["做事时提不起劲或没有兴趣", "感到心情低落、沮丧或绝望", "入睡困难、睡不安或睡得过多", "感到疲倦或没有力气", "胃口不好或吃得过多", "觉得自己很糟、或让自己或家人失望", "对事物专注有困难", "动作或说话速度缓慢到别人已经察觉，或正好相反烦躁坐立不安", "有不如死掉或用某种方式伤害自己的念头"]
+        },
+        GAD7: {
+          title: "GAD-7 焦虑自评",
+          questions: ["感到紧张、焦虑或烦躁", "无法停止或控制担忧", "对各种事情担忧过多", "难以放松", "坐立不安，难以静坐", "变得容易烦恼或急躁", "感到似乎将有可怕的事情发生而害怕"]
+        },
+        PSS10: { title: "PSS-10 压力知觉", questions: PSS10_Q },
+        PSQI: { title: "PSQI 睡眠质量", questions: PSQI_Q }
+      };
+      const optLabels = ["完全不会", "几天", "一半以上天数", "几乎每天"];
+
+      let current = { key: null, i: 0, answers: [] };
+
+      function showTestView(v) {
+        $("testViewSelect").classList.toggle("hidden", v !== "select");
+        $("testViewQuiz").classList.toggle("hidden", v !== "quiz");
+        $("testViewResult").classList.toggle("hidden", v !== "result");
+      }
+
+      function resetToSelect() {
+        current = { key: null, i: 0, answers: [] };
+        showTestView("select");
+      }
+      window.resetTestToSelect = resetToSelect;
+
+      function bandPHQ(sum) {
+        if (sum <= 4) return { lv: "正常范围", cls: "sev-green", tip: "建议保持规律作息与运动，继续关注情绪变化。" };
+        if (sum <= 9) return { lv: "轻度抑郁", cls: "sev-yellow", tip: "可尝试放松训练与心理科普文章，必要时咨询专业人士。" };
+        if (sum <= 14) return { lv: "中度抑郁", cls: "sev-orange", tip: "建议尽快寻求心理咨询或精神科评估，并告知信任的人。" };
+        return { lv: "重度抑郁可能", cls: "sev-red", tip: "请高度重视，建议立即联系专业机构或心理援助热线。" };
+      }
+      function bandGAD(sum) {
+        if (sum <= 4) return { lv: "正常范围", cls: "sev-green", tip: "焦虑水平较低，可继续练习正念与压力管理。" };
+        if (sum <= 9) return { lv: "轻度焦虑", cls: "sev-yellow", tip: "建议结合呼吸放松与规律睡眠，必要时预约咨询。" };
+        if (sum <= 14) return { lv: "中度焦虑", cls: "sev-orange", tip: "建议寻求专业心理支持，并减少咖啡因摄入。" };
+        return { lv: "重度焦虑可能", cls: "sev-red", tip: "建议尽快就医或联系心理咨询师进行评估。" };
+      }
+      function bandPSS(sum) {
+        if (sum <= 13) return { lv: "压力感较低", cls: "sev-green", tip: "继续保持良好的压力管理方式。" };
+        if (sum <= 26) return { lv: "中等压力", cls: "sev-yellow", tip: "建议安排休息、运动与社交支持，尝试放松疗愈模块。" };
+        return { lv: "压力感偏高", cls: "sev-orange", tip: "建议寻求专业帮助，并优先保证睡眠与节律。" };
+      }
+      function bandPSQI(sum) {
+        if (sum <= 10) return { lv: "睡眠困扰较少（演示）", cls: "sev-green", tip: "保持规律作息；本结果为演示算法，仅供参考。" };
+        if (sum <= 20) return { lv: "睡眠困扰中等（演示）", cls: "sev-yellow", tip: "建议改善睡眠卫生，必要时咨询医生。" };
+        return { lv: "睡眠困扰偏多（演示）", cls: "sev-red", tip: "建议就医评估睡眠问题。" };
+      }
+
+      function renderQuestion() {
+        const meta = scaleBank[current.key];
+        const n = meta.questions.length;
+        const pct = ((current.i + 1) / n) * 100;
+        $("testProgressBar").style.width = pct + "%";
+        $("testQuizCounter").textContent = `${current.i + 1}/${n}`;
+        $("testQuestionText").textContent = meta.questions[current.i];
+        const wrap = $("testOptions");
+        wrap.innerHTML = optLabels.map((lab, v) => `<button type="button" class="test-opt-btn" data-v="${v}">${lab}</button>`).join("");
+        wrap.querySelectorAll(".test-opt-btn").forEach(btn => {
+          btn.onclick = () => {
+            const val = +btn.dataset.v;
+            current.answers.push(val);
+            if (current.key === "PHQ9" && current.i === 8 && val > 0) $("helpModal").classList.add("show");
+            if (current.i + 1 >= n) finishAssessment();
+            else {
+              current.i++;
+              renderQuestion();
+            }
+          };
+        });
+      }
+
+      function finishAssessment() {
+        const meta = scaleBank[current.key];
+        const sum = current.answers.reduce((a, b) => a + b, 0);
+        let band;
+        if (current.key === "PHQ9") band = bandPHQ(sum);
+        else if (current.key === "GAD7") band = bandGAD(sum);
+        else if (current.key === "PSS10") band = bandPSS(sum);
+        else band = bandPSQI(sum);
+
+        const entry = {
+          date: new Date().toLocaleString(),
+          scaleKey: current.key,
+          scaleName: meta.title,
+          sum,
+          level: band.lv
+        };
+        state.assessHistory.push(entry);
+        if (state.assessHistory.length > 50) state.assessHistory = state.assessHistory.slice(-50);
+        save();
+
+        if ((current.key === "PHQ9" || current.key === "GAD7") && sum >= 15) $("helpModal").classList.add("show");
+
+        $("testResultContent").innerHTML = `
+          <div class="test-result-score">${sum} 分</div>
+          <div class="test-result-tag ${band.cls}">${band.lv}</div>
+          <p class="test-result-hint"><b>个性化建议：</b>${band.tip}</p>
+          <p class="test-result-hint" style="font-size:13px;color:#9ca3af;">测评类型：${meta.title} · 结果仅供自我了解，不能替代医疗诊断。</p>
+        `;
+        showTestView("result");
+      }
+
+      document.querySelectorAll(".test-scale-card").forEach(card => {
+        card.addEventListener("click", () => requireLogin(() => {
+          const key = card.getAttribute("data-scale");
+          if (!scaleBank[key]) return;
+          current = { key, i: 0, answers: [] };
+          $("testQuizTitle").textContent = scaleBank[key].title;
+          showTestView("quiz");
+          renderQuestion();
+        }));
+      });
+
+      $("testBackBtn").addEventListener("click", () => {
+        const onQuiz = !$("testViewQuiz").classList.contains("hidden");
+        const onRes = !$("testViewResult").classList.contains("hidden");
+        if (onQuiz) {
+          if (current.i > 0) {
+            current.i--;
+            current.answers.pop();
+            renderQuestion();
+          } else resetToSelect();
+        } else if (onRes) {
+          resetToSelect();
+        } else {
+          showPage("home");
+        }
+      });
+
+      $("testHistoryBtn").addEventListener("click", () => {
+        const h = state.assessHistory || [];
+        if (!h.length) return alert("暂无历史记录");
+        alert(h.slice().reverse().slice(0, 10).map(x => `${x.date}\n${x.scaleName}：${x.sum} 分 · ${x.level}`).join("\n\n"));
+      });
+
+      $("testRestartBtn").addEventListener("click", () => resetToSelect());
+    }
+
+    function setupScience() {
+      function render() {
+        const c = $("scienceCat").value;
+        const kw = $("scienceKeyword").value.trim();
+        let list = articles.filter(a => c === "all" || a.cat === c);
+        if (kw) list = list.filter(a => (a.title + a.content).includes(kw));
+        $("articleList").innerHTML = list.map(a => `
+          <div class="article">
+            <span class="badge">${a.cat}</span>
+            <b>${a.title}</b>
+            <p class="muted">${a.content}</p>
+            <div class="row">
+              <button data-like="${a.id}">点赞</button>
+              <button data-fav="${a.id}">${state.articleFavs.includes(a.id) ? "已收藏" : "收藏"}</button>
+              <button data-audio="${a.id}">听书</button>
+            </div>
+          </div>
+        `).join("") || "<div class='muted'>暂无内容</div>";
+        document.querySelectorAll("[data-like]").forEach(b => b.onclick = () => alert("已点赞"));
+        document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => requireLogin(() => {
+          const id = +b.dataset.fav;
+          if (!state.articleFavs.includes(id)) state.articleFavs.push(id);
+          save();
+          render();
+        }));
+        document.querySelectorAll("[data-audio]").forEach(b => b.onclick = () => alert("已切换听书模式（演示）"));
+      }
+      $("scienceSearch").onclick = render;
+      $("scienceCat").onchange = render;
+      render();
+    }
+
+    function setupRelax() {
+      let timer = null, sec = 0;
+      $("startBreath").onclick = () => requireLogin(() => {
+        if (timer) clearInterval(timer);
+        sec = 0;
+        const total = +$("breathMin").value * 60;
+        $("breathState").textContent = "练习开始";
+        timer = setInterval(() => {
+          sec++;
+          const loopSec = sec % 19;
+          let label = "吸气", remain = 4 - loopSec;
+          if (loopSec >= 4 && loopSec < 11) { label = "屏息"; remain = 11 - loopSec; }
+          if (loopSec >= 11) { label = "呼气"; remain = 19 - loopSec; }
+          $("breathState").textContent = `${label} ${remain}s（${sec}/${total}s）`;
+          if (sec >= total) {
+            clearInterval(timer);
+            timer = null;
+            $("breathState").textContent = "完成练习：你已经完成一次有效放松。";
+          }
+        }, 1000);
+      });
+      $("playMeditation").onclick = () => alert("开始播放冥想音频（演示）");
+      $("favMeditation").onclick = () => requireLogin(() => alert("已收藏该冥想音频"));
+      $("mixPlay").onclick = () => {
+        const picks = [...document.querySelectorAll(".soundMix:checked")].map(x => x.value);
+        alert(picks.length ? `开始播放：${picks.join(" + ")}` : "请先选择至少一种自然声音");
+      };
+    }
+
+    function setupTreehole() {
+      async function loadTreeholes() {
+        if (!state.user) {
+          state.treeholes = [];
+          render();
+          return;
+        }
+        try {
+          const res = await fetch("/api/treeholes");
+          if (!res.ok) {
+            state.treeholes = [];
+            render();
+            return;
+          }
+          const data = await res.json();
+          state.treeholes = Array.isArray(data.items) ? data.items : [];
+          render();
+        } catch (_e) {
+          state.treeholes = [];
+          render();
+        }
+      }
+
+      function render() {
+        const list = [...state.treeholes]
+          .filter(x => x.visibility === "public" || (state.user && x.owner_account === state.user.account))
+          .sort((a, b) => b.hugs - a.hugs || b.time - a.time);
+        $("treeList").innerHTML = list.map((p, idx) => `
+          <div class="tree-post">
+            <span class="badge">${p.mood}</span>
+            <span class="small">${new Date(p.time).toLocaleString()}</span>
+            <p>${escapeHtml(p.content)}</p>
+            <div class="row">
+              <button data-hug="${idx}">抱抱（${p.hugs}）</button>
+              <button data-reply="${idx}">暖心回复（${p.replies.length}）</button>
+              ${(state.user && state.user.account === p.owner_account) ? `<button data-del="${idx}">删除</button>` : ""}
+            </div>
+            <div class="small">${p.replies.slice(-3).map(r => "暖心网友：" + escapeHtml(r)).join(" | ")}</div>
+          </div>
+        `).join("") || "<div class='muted'>暂无树洞内容</div>";
+        document.querySelectorAll("[data-hug]").forEach(b => b.onclick = () => requireLogin(async () => {
+          const item = list[+b.dataset.hug];
+          await fetch(`/api/treeholes/${item.id}/hug`, { method: "POST" });
+          loadTreeholes();
+        }));
+        document.querySelectorAll("[data-reply]").forEach(b => b.onclick = () => requireLogin(async () => {
+          const txt = prompt("请输入暖心回复");
+          if (!txt) return;
+          const item = list[+b.dataset.reply];
+          const res = await fetch(`/api/treeholes/${item.id}/reply`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reply_text: txt })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) return alert(data.error || "回复失败");
+          loadTreeholes();
+        }));
+        document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => requireLogin(async () => {
+          const item = list[+b.dataset.del];
+          await fetch(`/api/treeholes/${item.id}`, { method: "DELETE" });
+          loadTreeholes();
+        }));
+      }
+
+      $("treePostBtn").onclick = () => requireLogin(async () => {
+        const c = $("treeInput").value.trim();
+        if (!c) return alert("请输入内容");
+        const res = await fetch("/api/treeholes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mood: $("treeMood").value,
+            visibility: $("treeSelfOnly").checked ? "self_only" : "public",
+            content: c
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return alert(data.error || "发布失败");
+        $("treeInput").value = "";
+        loadTreeholes();
+      });
+      window.refreshTreeholes = loadTreeholes;
+      loadTreeholes();
+    }
+
+    function setupDiary() {
+      $("diaryDate").value = new Date().toISOString().slice(0, 10);
+      async function loadDiaries() {
+        if (!state.user) {
+          state.diaries = [];
+          renderCalendar();
+          renderList();
+          return;
+        }
+        try {
+          const res = await fetch("/api/diaries");
+          if (!res.ok) {
+            state.diaries = [];
+            renderCalendar();
+            renderList();
+            return;
+          }
+          const data = await res.json();
+          state.diaries = Array.isArray(data.items) ? data.items.map(x => ({
+            account: state.user.account,
+            date: x.date,
+            mood: x.mood,
+            tags: x.tags || [],
+            content: x.content || ""
+          })) : [];
+        } catch (_e) {
+          state.diaries = [];
+        }
+        renderCalendar();
+        renderList();
+      }
+
+      function renderCalendar() {
+        const d = new Date($("diaryDate").value || new Date());
+        const y = d.getFullYear(), m = d.getMonth();
+        const first = new Date(y, m, 1).getDay();
+        const days = new Date(y, m + 1, 0).getDate();
+        let html = "";
+        for (let i = 0; i < first; i++) html += "<div></div>";
+        for (let day = 1; day <= days; day++) {
+          const date = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const item = state.diaries.find(x => x.account === (state.user && state.user.account) && x.date === date);
+          html += `<div class="day ${item ? "mood-" + item.mood : ""}" data-date="${date}">${day}${item ? `<div class="small">${item.tags.join("/")}</div>` : ""}</div>`;
+        }
+        $("calendar").innerHTML = html;
+        document.querySelectorAll(".day[data-date]").forEach(el => el.onclick = () => {
+          $("diaryDate").value = el.dataset.date;
+          const item = state.diaries.find(x => state.user && x.account === state.user.account && x.date === el.dataset.date);
+          if (item) {
+            $("diaryMood").value = item.mood;
+            $("diaryTags").value = item.tags.join(",");
+            $("diaryContent").value = item.content;
+          } else {
+            $("diaryMood").value = 3;
+            $("diaryTags").value = "";
+            $("diaryContent").value = "";
+          }
+        });
+      }
+
+      function renderList() {
+        const mine = state.user ? state.diaries.filter(x => x.account === state.user.account).sort((a, b) => a.date < b.date ? 1 : -1) : [];
+        $("diaryList").innerHTML = mine.slice(0, 10).map(d => `
+          <div class="diary-item">
+            <span class="badge">心情 ${d.mood}/5</span> <b>${d.date}</b>
+            <p>${escapeHtml(d.content)}</p>
+            <div class="small">标签：${escapeHtml(d.tags.join(", "))}</div>
+          </div>
+        `).join("") || "<div class='muted'>登录后可查看你的日记记录</div>";
+      }
+
+      $("saveDiary").onclick = () => requireLogin(async () => {
+        const date = $("diaryDate").value;
+        const mood = +$("diaryMood").value;
+        const tags = $("diaryTags").value.split(",").map(x => x.trim()).filter(Boolean);
+        const content = $("diaryContent").value.trim();
+        if (!content) return alert("请填写日记内容");
+        const res = await fetch("/api/diaries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ date, mood, tags, content })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return alert(data.error || "保存失败");
+        await loadDiaries();
+        renderUserCenter();
+        alert("保存成功");
+      });
+
+      $("deleteDiary").onclick = () => requireLogin(async () => {
+        const date = $("diaryDate").value;
+        await fetch(`/api/diaries/${encodeURIComponent(date)}`, { method: "DELETE" });
+        await loadDiaries();
+        renderUserCenter();
+      });
+
+      $("diaryDate").onchange = renderCalendar;
+      window.refreshDiaries = loadDiaries;
+      loadDiaries();
+    }
+
+    function renderUserCenter() {
+      const u = state.user;
+      $("uName").textContent = u ? u.nickname : "游客";
+      $("uCheckin").textContent = u ? state.checkins.filter(c => c.account === u.account).length : 0;
+      $("uDiary").textContent = u ? state.diaries.filter(d => d.account === u.account).length : 0;
+      $("authBtn").textContent = u ? `已登录 · ${u.nickname}` : "登录 / 注册";
+      $("authLoggedView").classList.toggle("hidden", !u);
+      $("authLoginView").classList.toggle("hidden", !!u);
+      $("authRegView").classList.add("hidden");
+      $("authResetView").classList.add("hidden");
+      $("authAccountInfo").textContent = u ? u.account : "-";
+      $("authNickInfo").textContent = u ? u.nickname : "-";
+      document.querySelector("#user .kpi").classList.toggle("hidden", !u);
+    }
+
+    function setupUser() {
+      function normalizeAccount(raw) {
+        const s = (raw || "").trim();
+        if (s.includes("@")) return s.toLowerCase();
+        return s;
+      }
+      let recoveryAccount = "";
+      let securityQuestions = [];
+
+      async function loadSecurityQuestions() {
+        try {
+          const res = await fetch("/api/security-questions");
+          const data = await res.json();
+          securityQuestions = Array.isArray(data.questions) ? data.questions : [];
+          const regSel = $("regSecQuestion");
+          const fpSel = $("fpSecQuestion");
+          regSel.innerHTML = '<option value="">请选择密保问题</option>';
+          fpSel.innerHTML = '<option value="">请选择你设置过的密保问题</option>';
+          securityQuestions.forEach(q => {
+            const o1 = document.createElement("option");
+            o1.value = String(q.id);
+            o1.textContent = q.text;
+            regSel.appendChild(o1);
+            const o2 = document.createElement("option");
+            o2.value = String(q.id);
+            o2.textContent = q.text;
+            fpSel.appendChild(o2);
+          });
+        } catch (_e) {}
+      }
+
+      function showResetStep(step) {
+        $("fpStep1").classList.toggle("hidden", step !== 1);
+        $("fpStep2").classList.toggle("hidden", step !== 2);
+        $("fpStep3").classList.toggle("hidden", step !== 3);
+      }
+      function clearErrors() {
+        $("loginErr").textContent = "";
+        $("regErr").textContent = "";
+        $("fpErr").textContent = "";
+      }
+      function clearAllAuthInputs() {
+        $("loginAccount").value = "";
+        $("loginPwd").value = "";
+        $("regAccount").value = "";
+        $("regNick").value = "";
+        $("regPwd").value = "";
+        $("regSecQuestion").value = "";
+        $("regSecAnswer").value = "";
+        $("fpAccount").value = "";
+        $("fpSecQuestion").value = "";
+        $("fpSecAnswer").value = "";
+        $("fpPwd").value = "";
+        recoveryAccount = "";
+        showResetStep(1);
+      }
+      function switchAuthView(view) {
+        if (state.user) return;
+        clearErrors();
+        clearAllAuthInputs();
+        $("authLoginView").classList.toggle("hidden", view !== "login");
+        $("authRegView").classList.toggle("hidden", view !== "reg");
+        $("authResetView").classList.toggle("hidden", view !== "reset");
+      }
+      $("authBtn").onclick = () => showPage("user");
+      $("toRegView").onclick = () => switchAuthView("reg");
+      $("toResetView").onclick = () => switchAuthView("reset");
+      $("toLoginFromReg").onclick = () => switchAuthView("login");
+      $("toLoginFromReset").onclick = () => switchAuthView("login");
+
+      $("loginBtn").onclick = async () => {
+        clearErrors();
+        const account = normalizeAccount($("loginAccount").value);
+        const pwd = $("loginPwd").value;
+        if (!account || !pwd) {
+          $("loginErr").textContent = "请输入账号和密码";
+          return;
+        }
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: account, password: pwd })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            $("loginErr").textContent = data.error || "登录失败，请重试";
+            return;
+          }
+          state.user = {
+            account: data.username || account,
+            nickname: data.nickname || data.username || account
+          };
+          save();
+          if (typeof window.refreshDiaries === "function") window.refreshDiaries();
+          if (typeof window.refreshTreeholes === "function") window.refreshTreeholes();
+          renderUserCenter();
+          $("loginPwd").value = "";
+          alert("登录成功");
+        } catch (_e) {
+          $("loginErr").textContent = "网络异常，请稍后重试";
+        }
+      };
+
+      $("logoutUserBtn").onclick = async () => {
+        if (!state.user) {
+          $("loginErr").textContent = "当前未登录";
+          return;
+        }
+        try {
+          await fetch("/api/logout", { method: "POST" });
+        } catch (_e) {}
+        state.user = null;
+        save();
+        if (typeof window.refreshDiaries === "function") window.refreshDiaries();
+        if (typeof window.refreshTreeholes === "function") window.refreshTreeholes();
+        renderUserCenter();
+        clearErrors();
+        clearAllAuthInputs();
+        alert("已退出登录");
+        switchAuthView("login");
+      };
+
+      $("regBtn").onclick = async () => {
+        clearErrors();
+        const account = normalizeAccount($("regAccount").value);
+        const nickname = $("regNick").value.trim();
+        const password = $("regPwd").value;
+        const securityQuestionId = Number($("regSecQuestion").value);
+        const securityAnswer = $("regSecAnswer").value.trim();
+        if (!account || !nickname || !password || !securityQuestionId || !securityAnswer) {
+          $("regErr").textContent = "请完整填写注册信息";
+          return;
+        }
+        if (password.length < 8) {
+          $("regErr").textContent = "密码至少8位";
+          return;
+        }
+        try {
+          const res = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: account,
+              nickname,
+              password,
+              security_question_id: securityQuestionId,
+              security_answer: securityAnswer
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            $("regErr").textContent = data.error || "注册失败，请重试";
+            return;
+          }
+          alert("注册成功，请登录");
+          switchAuthView("login");
+          $("loginAccount").value = account;
+        } catch (_e) {
+          $("regErr").textContent = "网络异常，请稍后重试";
+        }
+      };
+
+      $("fpNextBtn").onclick = () => {
+        clearErrors();
+        const account = normalizeAccount($("fpAccount").value);
+        if (!account) {
+          $("fpErr").textContent = "请输入账号";
+          return;
+        }
+        recoveryAccount = account;
+        showResetStep(2);
+      };
+
+      $("fpVerifyBtn").onclick = async () => {
+        clearErrors();
+        const qid = Number($("fpSecQuestion").value);
+        const answer = $("fpSecAnswer").value.trim();
+        if (!recoveryAccount || !qid || !answer) {
+          $("fpErr").textContent = "请完整填写密保验证信息";
+          return;
+        }
+        try {
+          const res = await fetch("/api/password-recovery/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: recoveryAccount,
+              security_question_id: qid,
+              security_answer: answer
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            $("fpErr").textContent = data.error || "密保校验失败，请重试";
+            return;
+          }
+          showResetStep(3);
+        } catch (_e) {
+          $("fpErr").textContent = "网络异常，请稍后重试";
+        }
+      };
+
+      $("fpBtn").onclick = async () => {
+        clearErrors();
+        const newPwd = $("fpPwd").value;
+        if (!newPwd) {
+          $("fpErr").textContent = "请输入新密码";
+          return;
+        }
+        if (newPwd.length < 8) {
+          $("fpErr").textContent = "新密码至少8位";
+          return;
+        }
+        try {
+          const res = await fetch("/api/password-recovery/reset", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ new_password: newPwd })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            $("fpErr").textContent = data.error || "重置失败，请重试";
+            return;
+          }
+          alert("密码重置成功，请登录");
+          switchAuthView("login");
+          $("loginAccount").value = recoveryAccount;
+        } catch (_e) {
+          $("fpErr").textContent = "网络异常，请稍后重试";
+        }
+      };
+
+      loadSecurityQuestions();
+      renderUserCenter();
+      if (!state.user) switchAuthView("login");
+    }
+
+    function setupHelp() {
+      $("helpBtn").onclick = () => $("helpModal").classList.add("show");
+      $("helpClose").onclick = () => $("helpModal").classList.remove("show");
+      $("helpModal").onclick = (e) => { if (e.target.id === "helpModal") $("helpModal").classList.remove("show"); };
+    }
+
+    function expireTreeholes() {
+      const now = Date.now();
+      state.treeholes = state.treeholes.filter(x => now - x.time < 72 * 3600 * 1000);
+      save();
+    }
+
+    function init() {
+      expireTreeholes();
+      setupTheme();
+      setupMusic();
+      setupHero();
+      setupAI();
+      setupAssessment();
+      setupScience();
+      setupRelax();
+      setupTreehole();
+      setupDiary();
+      setupUser();
+      setupHelp();
+      renderUserCenter();
+      showPage(state.currentPage);
+    }
+
+    init();
+  </script>
+</body>
+</html>
